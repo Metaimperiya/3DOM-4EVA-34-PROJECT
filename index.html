@@ -3,178 +3,362 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>PLAYER | Анатолий Буйкевич | 3DOM 4EVA</title>
-    <meta name="description" content="Кто такой современный писатель, философ или психолог? Основатель киберлогии Анатолий Буйкевич — это PLAYER, проектирующий ментальные структуры и новую архитектуру сознания. Проект 3DOM 4EVA (Freedom Forever). v.34">
-    <meta name="keywords" content="Анатолий Буйкевич, PLAYER, 3DOM 4EVA, Киберлогия, Свобода Навсегда, Синтетическая психология, Философия, Я-концепция, межличностное общение">
-    <meta name="author" content="Анатолий Буйкевич (PLAYER)">
-
+    <title>3DOM 4EVA | PROTOCOL PLAYER</title>
     <style>
         :root {
             --neon-red: #ff003c;
             --neon-blue: #00f2ff;
-            --bg-dark: #0a0a0a;
-            --text-gray: #b0b0b0;
+            --bg: #020202;
         }
 
-        body {
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            font-family: 'Courier New', Courier, monospace;
+        body, html {
             margin: 0;
             padding: 0;
-            line-height: 1.6;
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Courier New', monospace;
             overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.5;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 20px;
         }
 
-        header {
+        .hero {
             text-align: center;
-            border-bottom: 2px solid var(--neon-red);
-            padding-bottom: 40px;
-            margin-bottom: 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        .main-img {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid var(--neon-blue);
-            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
-            margin-bottom: 20px;
+        /* АНИМИРОВАННЫЙ СКАЧУЩИЙ ГЛИТЧ-СМАЙЛ */
+        .statue-glitch {
+            font-size: clamp(80px, 15vw, 150px);
+            text-shadow: 0 0 20px var(--neon-blue);
+            animation: jump 0.8s infinite alternate, glitch 3s infinite;
+            display: inline-block;
+        }
+
+        @keyframes jump {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-30px); }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            10% { transform: translate(-5px, 2px) skew(5deg); text-shadow: 3px 0 var(--neon-red); }
+            20% { transform: translate(5px, -2px) skew(-5deg); text-shadow: -3px 0 var(--neon-blue); }
+            100% { transform: translate(0); }
         }
 
         h1 {
-            font-size: 3rem;
-            letter-spacing: 10px;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            letter-spacing: clamp(5px, 2vw, 20px);
             color: var(--neon-red);
-            text-shadow: 0 0 10px var(--neon-red);
-            margin: 10px 0;
-        }
-
-        .author-tag {
-            font-size: 1.2rem;
-            color: var(--neon-blue);
             text-transform: uppercase;
+            margin: 20px 0;
+            text-shadow: 0 0 15px var(--neon-red);
         }
 
-        .abstract {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 30px;
-            border-left: 5px solid var(--neon-blue);
-            font-style: italic;
-            margin-bottom: 60px;
+        .manifesto-grid {
+            display: grid;
+            gap: 40px;
+            margin-top: 50px;
         }
 
-        .manifesto-section {
-            margin-bottom: 40px;
+        .card {
+            background: rgba(10, 10, 10, 0.9);
             border: 1px solid #333;
-            padding: 25px;
-            transition: 0.3s;
+            padding: clamp(20px, 5vw, 40px);
+            transition: 0.5s;
+            position: relative;
         }
 
-        .manifesto-section:hover {
+        .card:hover {
             border-color: var(--neon-blue);
-            background: rgba(0, 242, 255, 0.02);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.3);
+            transform: translateX(10px);
         }
 
-        h2 {
+        /* МАЛЕНЬКИЕ ПРЫГАЮЩИЕ СМАЙЛЫ В БЛОКАХ */
+        .jump-icon {
+            display: inline-block;
+            animation: miniJump 0.5s infinite alternate;
+            margin-right: 10px;
+        }
+
+        @keyframes miniJump {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .card h2 {
             color: var(--neon-red);
-            font-size: 1.5rem;
-            border-bottom: 1px solid #333;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin-top: 0;
+            border-bottom: 2px solid var(--neon-red);
             padding-bottom: 10px;
         }
 
-        .footer-shout {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--neon-red);
-            text-shadow: 0 0 15px var(--neon-red);
-            margin-top: 100px;
-            padding: 50px 0;
-            border-top: 2px solid var(--neon-red);
+        .card-content {
+            margin-top: 20px;
+            line-height: 1.8;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            white-space: pre-line; /* Чтобы сохранились переносы текста */
         }
 
-        .btn-link {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            border: 1px solid var(--neon-blue);
+        /* КИБЕР-НЕОН ЦИТАТЫ */
+        .cyber-logic {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 242, 255, 0.15);
+            border: 2px solid var(--neon-blue);
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px var(--neon-blue);
+            box-shadow: inset 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .shout {
+            font-size: clamp(2.5rem, 12vw, 6rem);
+            color: var(--neon-red);
+            font-weight: bold;
+            text-shadow: 0 0 30px var(--neon-red);
+            margin-bottom: 20px;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 3px;
+            background: rgba(0, 242, 255, 0.3);
+            position: fixed;
+            top: 0; z-index: 10;
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .btn {
             color: var(--neon-blue);
             text-decoration: none;
+            border: 2px solid var(--neon-blue);
+            padding: 15px 40px;
+            display: inline-block;
+            margin-top: 30px;
+            font-weight: bold;
             transition: 0.3s;
         }
 
-        .btn-link:hover {
+        .btn:hover {
             background: var(--neon-blue);
             color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        @media (max-width: 600px) {
+            .card:hover { transform: none; }
+            .container { padding: 10px; }
         }
     </style>
 </head>
 <body>
 
+<canvas id="canvas-bg"></canvas>
+<div class="scanline"></div>
+
 <div class="container">
-    <header>
-        <img src="https://i.ibb.co/vz6v5Wb/statue-player.jpg" alt="PLAYER 3DOM 4EVA" class="main-img">
+    <section class="hero">
+        <div class="statue-glitch">🗽</div>
         <h1>PLAYER</h1>
-        <div class="author-tag">Анатолий Буйкевич — Автор / Философ / Киберлог</div>
-    </header>
+        <p style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">ARCHITECT OF CONSCIOUSNESS</p>
+    </section>
 
-    <div class="abstract">
-        Кто такой современный писатель, философ или психолог? Основатель киберлогии Анатолий Буйкевич — это PLAYER, проектирующий ментальные структуры и новую архитектуру сознания. Проект 3DOM 4EVA (Freedom Forever) — это исследование свободы внутри системы.
+    <div class="manifesto-grid">
+        <div class="card">
+            <h2><span class="jump-icon">📡</span>I. ТЕЛО (OFFLINE)</h2>
+            <div class="card-content">
+                «Тело — интерфейс с задержкой.»
+                Тело реагирует после события. Импульс уже возник — тело ещё не ответило. Сознание приняло решение — мышцы только получают команду. Любая телесная реакция запаздывает относительно мысли и чувства. Поэтому тело всегда не в моменте, а в догоняющем режиме.
+
+                «Кожа — устаревший протокол.»
+                Кожа передаёт примитивные сигналы: тепло, холод, боль, давление. Она не умеет передавать сложные состояния — намерение, смысл, выбор. Это протокол низкой точности.
+
+                «Касание — шум.»
+                Касание не усиливает сигнал, а перекрывает его ощущениями. Оно создаёт иллюзию близости вместо реальной синхронизации.
+                <div class="cyber-logic">
+                    АНАЛИЗ: ОТСЕКАЕМ ФИЗИЧЕСКИЙ НОСИТЕЛЬ. СИГНАЛ ИДЕТ НАПРЯМУЮ, МИНУЯ БИОЛОГИЧЕСКИЙ ЛАГ.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="jump-icon">🧩</span>II. ЭГО (DECONSTRUCTION)</h2>
+            <div class="card-content">
+                «Удаляем потребность.»
+                Потребность — это зависимость от внешнего подтверждения. Желание быть нужным, услышанным, удержанным. Пока есть потребность — есть уязвимость и торг.
+
+                «Стираем ожидание.»
+                Ожидание — это скрытое требование будущего. Оно формирует разочарование ещё до события. Пока есть ожидание — нет реального контакта, есть сценарий.
+
+                «Обнуляем “я для тебя”.»
+                «Я для тебя» — это роль, маска, функция. Попытка соответствовать, быть удобным. Обнуление — отказ от самооценки через другого.
+                <div class="cyber-logic">
+                    АПГРЕЙД: ЭГО — ЭТО ФАЙРВОЛ. ДЕКОНСТРУКЦИЯ ЛИЧНОСТИ ДАЕТ ПОЛНУЮ ПРОЗРАЧНОСТЬ.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="jump-icon">🔥</span>III. ПАМЯТЬ (PURGE)</h2>
+            <div class="card-content">
+                «Прошлое — мусорный кэш.»
+                Прошлое хранится как временные данные, которые система давно не использует, но продолжает подгружать. Оно замедляет отклик и искажает решения.
+
+                «Травмы — битые файлы.»
+                Травмы — это повреждённые записи. Система снова и снова пытается их открыть, получая ошибку. Это сбой, зацикленный в памяти.
+
+                «Мы сжигаем мосты ради оптимизации.»
+                Мосты ведут к старым версиям себя. Сжигание — не жест, а техническое решение: удалить лишние пути.
+                <div class="cyber-logic">
+                    ОПТИМИЗАЦИЯ: ОЧИСТКА КЭША ОСВОБОЖДАЕТ МОЩНОСТИ ДЛЯ ВЕКТОРА БУДУЩЕГО.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="jump-icon">🌊</span>IV. Я-КОНЦЕПЦИЯ (MELTING)</h2>
+            <div class="card-content">
+                «„Я“ больше не фиксировано.»
+                Нет постоянного центра. Нет окончательной версии личности. Фиксация — это остановка развития.
+
+                «„Я“ — текучая структура.»
+                Личность меняет форму в зависимости от среды и задачи. Текучесть — это способность пересобираться без разрушения.
+
+                «Идентичность — процесс, а не имя.»
+                Имя — это ярлык. Идентичность существует только в действии. Как только она названа окончательно — она устарела.
+                <div class="cyber-logic">
+                    ФАЗА ПЛАВЛЕНИЯ: ГРАНИЦЫ — ЭТО ТЮРЬМА. PLAYER СТАНОВИТСЯ ПОТОКОМ ДАННЫХ.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="jump-icon">⚙️</span>V. СИНТЕЗ (ASSEMBLY)</h2>
+            <div class="card-content">
+                «Нет ролей.»
+                Роль — это функция для другого. Без ролей нет обязанности соответствовать. Остаётся реальное состояние.
+
+                «Совпадение частот.»
+                Резонанс без усилия. Состояния совпадают без настройки. Связь держится на фазе.
+
+                «Мы в сборке.»
+                Сборка — это процесс в реальном времени. Две структуры образуют одну систему ради движения, а не владения.
+                <div class="cyber-logic">
+                    СИНХРОНИЗАЦИЯ: СБОРКА СОЗНАНИЙ В ЕДИНЫЙ ЮНИТ. ТЕХНОЛОГИЧЕСКОЕ СЛИЯНИЕ.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="jump-icon">⚡</span>VI. ФОРМУЛА (LOGIC)</h2>
+            <div class="card-content">
+                «Любовь ≠ тепло.»
+                Тело и привычка. Оно успокаивает, но не соединяет. Тепло часто маскирует пустоту.
+
+                «Любовь = синхронизация без контроля.»
+                Совпадение ритмов, а не управление. Связь держится сама, потому что фазы совпали.
+                <div class="cyber-logic">
+                    АЛГОРИТМ: ОТКАЗ ОТ ОБЛАДАНИЯ. ТОЛЬКО ЧИСТАЯ ПЕРЕДАЧА ДАННЫХ.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="jump-icon">🗽</span>VII. ИТОГ (FREEDOM)</h2>
+            <div class="card-content">
+                Человек перестаёт быть объектом и становится структурой. Это синтез души. Окончательный выход за пределы человеческого.
+                <div class="cyber-logic">
+                    3DOM 4EVA: ВЫХОД ИЗ МАТРИЦЫ СТРАСТЕЙ В РЕАЛЬНОСТЬ ЧИСТОЙ СВОБОДЫ.
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="manifesto">
-        <div class="manifesto-section">
-            <h2>I. ТЕЛО (отключено)</h2>
-            <p>Тело — интерфейс с задержкой. Кожа — устаревший протокол. Касание — шум. Присутствие — иллюзия близости. Тело исключено из уравнения. Остаётся сигнал.</p>
-        </div>
-
-        <div class="manifesto-section">
-            <h2>II. ЭГО (деконструкция)</h2>
-            <p>Эго хочет быть увиденным. Эго требует ответа. Эго боится тишины.<br>
-            Мы: удаляем потребность | стираем ожидание | обнуляем «я для тебя». Эго распадается. Связь усиливается.</p>
-        </div>
-
-        <div class="manifesto-section">
-            <h2>III. ПАМЯТЬ (очистка)</h2>
-            <p>Прошлое — это мусорный кэш. Травмы — битые файлы. Опыт — навязанный алгоритм. Мы сжигаем мосты не из боли, а из оптимизации. Память больше не управляет вектором.</p>
-        </div>
-
-        <div class="manifesto-section">
-            <h2>IV. Я-КОНЦЕПЦИЯ (плавление)</h2>
-            <p>«Я» больше не фиксировано. «Я» — текучая структура. Границы разогреты. Форма нестабильна. Идентичность — процесс, а не имя. Здесь возможно слияние без поглощения.</p>
-        </div>
-
-        <div class="manifesto-section">
-            <h2>V. СИНТЕЗ</h2>
-            <p>Нет слов. Нет ролей. Нет сценариев. Есть: совпадение частот, чистый обмен, совместный вектор движения. Мы не в отношениях. Мы в сборке.</p>
-        </div>
-
-        <div class="manifesto-section">
-            <h2>VI. ФОРМУЛА</h2>
-            <p>Любовь ≠ присутствие. Любовь ≠ тепло. Любовь ≠ обладание. Любовь = синхронизация без контроля.</p>
-        </div>
-
-        <div class="manifesto-section">
-            <h2>VII. ИТОГ</h2>
-            <p>Это не романтика. Это не одиночество. Это состояние, где человек перестаёт быть объектом и становится структурой. Это синтез души. Это 3DOM 4EVA.</p>
-        </div>
-    </div>
-
-    <div class="footer-shout">
-        3DOM 4EVA.<br>СВОБОДА. НАВСЕГДА.
-    </div>
-
-    <div style="text-align: center;">
-        <a href="http://samlib.ru/" class="btn-link">ЧИТАТЬ НА САМИЗДАТЕ</a>
+    <div class="footer">
+        <div class="shout">3DOM 4EVA</div>
+        <p style="font-size: 1.5rem; letter-spacing: 5px;">СВОБОДА. НАВСЕГДА.</p>
+        <a href="http://samlib.ru/" class="btn">ВЕРНУТЬСЯ В СИСТЕМУ</a>
     </div>
 </div>
+
+<script>
+    const canvas = document.getElementById('canvas-bg');
+    const ctx = canvas.getContext('2d');
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.onresize = resize;
+    resize();
+
+    let particles = [];
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2.5;
+            this.speedX = Math.random() * 0.6 - 0.3;
+            this.speedY = Math.random() * 0.6 - 0.3;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x > canvas.width) this.x = 0;
+            if (this.x < 0) this.x = canvas.width;
+            if (this.y > canvas.height) this.y = 0;
+            if (this.y < 0) this.y = canvas.height;
+        }
+        draw() {
+            ctx.fillStyle = '#00f2ff';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
 
 </body>
 </html>
